@@ -17,7 +17,16 @@ OC.SCAN_MAX = 5000
 OC.defaults = {
   scale = 1, locked = false, arrivalDistance = 15, clearOnArrival = true,
   showETA = false, closestAfterClear = false,
+  showButton = true, buttonAngle = 200,
 }
+
+-- Removes the waypoint the arrow points at (nil when there is none).
+function OC:RemoveActive()
+  local uid = self.active
+  if not uid then return nil end
+  self:RemoveWaypoint(uid)
+  return uid
+end
 
 local OWNER_RANK = { user = 1, Pathfinder = 2, Questie = 3 }
 local function rank(owner) return OWNER_RANK[owner] or 4 end
@@ -398,6 +407,7 @@ function OC:OnLogin()
   self.running = true
   self:LearnZone()
   if self.Arrow then self.Arrow:Create() end
+  if self.Button then self.Button:Create() end
   if self.Slash then self.Slash:RegisterWay() end
   local acc = 0
   self.frame:SetScript("OnUpdate", function()

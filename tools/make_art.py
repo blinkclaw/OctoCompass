@@ -60,6 +60,21 @@ def pin_pixel(x, y):
     return shade, shade, shade, int(255 * a)
 
 
+def icon_pixel(x, y):
+    # Compass rose: gold disc, dark rim, red north needle, white south needle.
+    r = math.hypot(x + 0.5 - 32, y + 0.5 - 32)
+    a = coverage(lambda u, v: math.hypot(u - 32, v - 32) <= 30, x, y)
+    north = coverage(lambda u, v: inside_poly(u, v, [(32, 6), (39, 32), (25, 32)]), x, y)
+    south = coverage(lambda u, v: inside_poly(u, v, [(32, 58), (39, 32), (25, 32)]), x, y)
+    if north > 0:
+        return 200, 40, 30, int(255 * a)
+    if south > 0:
+        return 235, 235, 235, int(255 * a)
+    rim = r > 26
+    base = (90, 70, 30) if rim else (205, 165, 70)
+    return base[0], base[1], base[2], int(255 * a)
+
+
 def write_tga(path, pixel):
     header = struct.pack("<BBBHHBHHHHBB", 0, 0, 2, 0, 0, 0, 0, 0,
                          SIZE, SIZE, 32, 0x28)
@@ -77,6 +92,7 @@ def main():
     os.makedirs(root, exist_ok=True)
     write_tga(os.path.join(root, "arrow.tga"), arrow_pixel)
     write_tga(os.path.join(root, "pin.tga"), pin_pixel)
+    write_tga(os.path.join(root, "icon.tga"), icon_pixel)
 
 
 if __name__ == "__main__":

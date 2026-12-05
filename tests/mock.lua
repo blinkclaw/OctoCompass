@@ -119,7 +119,7 @@ function Mock.EnableWorldConversion()
 end
 
 function Mock.Load()
-  local files = { "Math.lua", "Core.lua", "Arrow.lua", "Pins.lua", "Slash.lua" }
+  local files = { "Math.lua", "Core.lua", "Arrow.lua", "Pins.lua", "Slash.lua", "Minimap.lua" }
   for i = 1, table.getn(files) do dofile(files[i]) end
 end
 

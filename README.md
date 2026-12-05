@@ -64,3 +64,11 @@ See [API.md](API.md).
 MIT, see [LICENSE](LICENSE).
 
 Not affiliated with any other waypoint addon.
+
+## Minimap button
+Left-click opens a small menu (remove current / remove all / lock / reset /
+list / hide button); right-click removes the current waypoint; drag to move it
+around the minimap. `/compass button on|off` shows or hides it. Minimap-button
+collectors such as pandaUI's "Group minimap icons" pick it up automatically.
+
+Quick removal: `/compass remove` or `/way remove`.

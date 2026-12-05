@@ -54,6 +54,11 @@ function S:RegisterWay()
 end
 
 function S.Way(msg)
+  local word = string.lower(string.gsub(msg or "", "^%s*(.-)%s*$", "%1"))
+  if word == "remove" or word == "off" or word == "clear" then
+    if OC:RemoveActive() then out("waypoint removed") else out("no active waypoint") end
+    return
+  end
   local p = M.ParseWay(msg)
   if not p then out("usage: /way [zone] <x> <y> [title]") return nil end
   if p.x < 0 or p.x > 100 or p.y < 0 or p.y > 100 then
@@ -93,7 +98,9 @@ end
 
 local HELP = {
   "/compass way [zone] <x> <y> [title] - add a waypoint",
+  "/compass remove - remove the waypoint the arrow points at",
   "/compass list | clear - list or remove all waypoints",
+  "/compass button on|off - minimap button",
   "/compass lock | unlock | scale <0.3-3> | reset - arrow frame",
   "/compass arrival <yards> | eta on|off | closest on|off - options",
 }
@@ -113,9 +120,15 @@ function S.Command(msg)
   elseif cmd == "reset" then
     if OC.Arrow then OC.Arrow:ResetPosition() end
     out("arrow position and scale reset")
+  elseif cmd == "remove" or cmd == "off" then
+    if OC:RemoveActive() then out("waypoint removed") else out("no active waypoint") end
   elseif cmd == "clear" then
     OC:ClearAll()
     out("all waypoints removed")
+  elseif cmd == "button" then
+    OC:SetOpt("showButton", onOff(rest, OC:Opt("showButton")))
+    if OC.Button then OC.Button:Apply() end
+    out("minimap button " .. (OC:Opt("showButton") and "shown" or "hidden"))
   elseif cmd == "list" then
     local any = false
     for uid, wp in pairs(OC.waypoints) do
