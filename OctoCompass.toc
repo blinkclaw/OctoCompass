@@ -1,0 +1,13 @@
+## Interface: 11200
+## Title: OctoCompass
+## Notes: Waypoint arrow with world map and minimap pins, plus a small API for guide addons.
+## Author: blinkclaw
+## Version: 0.1.0
+## OptionalDeps: ClassicAPI
+## SavedVariables: OctoCompassDB
+## SavedVariablesPerCharacter: OctoCompassCharDB
+Math.lua
+Core.lua
+Arrow.lua
+Pins.lua
+Slash.lua
