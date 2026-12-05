@@ -114,6 +114,8 @@ function B:Create()
     else
       GameTooltip:AddLine("No active waypoint", 0.7, 0.7, 0.7)
     end
+    local here = OC:PlayerCoordsText()
+    if here then GameTooltip:AddLine("You: " .. here .. "   (/way x y title)", 0.8, 0.8, 0.8) end
     GameTooltip:AddLine("Left-click: menu   Right-click: remove waypoint", 0.6, 0.8, 1)
     GameTooltip:Show()
   end)

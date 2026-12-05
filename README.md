@@ -71,4 +71,4 @@ list / hide button); right-click removes the current waypoint; drag to move it
 around the minimap. `/compass button on|off` shows or hides it. Minimap-button
 collectors such as pandaUI's "Group minimap icons" pick it up automatically.
 
-Quick removal: `/compass remove` or `/way remove`.
+Quick removal: `/compass remove` or `/way remove`. Your coordinates: `/compass where` (also in the button tooltip), then `/way <x> <y> [title]`.

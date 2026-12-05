@@ -20,6 +20,13 @@ OC.defaults = {
   showButton = true, buttonAngle = 200,
 }
 
+-- "37.0 43.7" for the player's position on the current map, or nil.
+function OC:PlayerCoordsText()
+  local _, x, y = self:GetPlayerPos()
+  if not x then return nil end
+  return string.format("%.1f %.1f", x * 100, y * 100)
+end
+
 -- Removes the waypoint the arrow points at (nil when there is none).
 function OC:RemoveActive()
   local uid = self.active

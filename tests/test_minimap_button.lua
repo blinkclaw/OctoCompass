@@ -58,4 +58,11 @@ T.test("menu without dropdown support falls back to help", function()
   OctoCompass.Button:ShowMenu()
   T.ok(table.getn(Mock.messages) > before, "help printed")
 end)
+T.test("/compass where prints usable coordinates", function()
+  Mock.Reset(); Mock.Load(); Mock.Login()
+  OctoCompass.Slash.Command("where")
+  local m = Mock.messages[table.getn(Mock.messages)]
+  T.ok(string.find(m, "50.0 50.0", 1, true) ~= nil, "player at 50,50: " .. tostring(m))
+end)
+
 T.done()

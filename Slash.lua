@@ -99,6 +99,7 @@ end
 local HELP = {
   "/compass way [zone] <x> <y> [title] - add a waypoint",
   "/compass remove - remove the waypoint the arrow points at",
+  "/compass where - your coordinates (use them with /way x y)",
   "/compass list | clear - list or remove all waypoints",
   "/compass button on|off - minimap button",
   "/compass lock | unlock | scale <0.3-3> | reset - arrow frame",
@@ -120,6 +121,9 @@ function S.Command(msg)
   elseif cmd == "reset" then
     if OC.Arrow then OC.Arrow:ResetPosition() end
     out("arrow position and scale reset")
+  elseif cmd == "where" then
+    local text = OC:PlayerCoordsText()
+    if text then out("you are at " .. text .. "  (e.g. /way " .. text .. " My spot)") else out("position unavailable") end
   elseif cmd == "remove" or cmd == "off" then
     if OC:RemoveActive() then out("waypoint removed") else out("no active waypoint") end
   elseif cmd == "clear" then
